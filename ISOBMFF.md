@@ -35,3 +35,16 @@ IsLongSize -- はい --> LongSize --> Payload
 IsLongSize -- いいえ --> Payload
 Payload --> IsEOF
 ```
+
+## インタフェース設計案
+
+```go
+func ParseBox(r io.ByteReader, f func(r io.ByteReader, typ string, hsize, size uint64) error)
+```
+
+* _r_: 入力ストリーム
+* _f_: ペイロード領域のパーサ関数
+  * _r_: 入力ストリーム
+  * _typ_: BOXのタイプ
+  * _hsize_: BOXのヘッダサイズ。BOXのサイズが4バイトで収まる場合は8、8バイトの場合は16。
+  * _size_: BOXのペイロードのサイズ。BOXのサイズから _hsize_ を引いたもの。
